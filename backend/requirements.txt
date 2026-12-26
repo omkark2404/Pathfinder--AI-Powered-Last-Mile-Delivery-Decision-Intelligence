@@ -13,7 +13,7 @@ scikit-learn==1.9.1
 ortools==9.14.6206
 pyarrow==25.0.1
 openpyxl==3.1.5
-pytest==9.1.1
+pytest==9.2.0
 pytest-asyncio==1.4.0
 pytest-cov==6.0.0
 httpx==0.28.1
