@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import Header from '@/components/Header';
 import { fetchApi, fmt } from '@/lib/api';
 import { useParams } from 'next/navigation';
@@ -34,7 +34,7 @@ export default function RouteInvestigationPage() {
   const [simulating, setSimulating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const loadData = async () => {
+  const loadData = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
@@ -58,11 +58,11 @@ export default function RouteInvestigationPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [routeId]);
 
   useEffect(() => {
     if (routeId) loadData();
-  }, [routeId]);
+  }, [routeId, loadData]);
 
   const handleRunOptimizer = async () => {
     setOptimizing(true);
@@ -366,7 +366,7 @@ export default function RouteInvestigationPage() {
               </div>
             ) : (
               <div className="p-8 text-center text-slate-500 text-xs border border-dashed border-slate-800 rounded-lg">
-                Click 'Execute Optimizer' to run OR-Tools VRP solver on this stop sequence.
+                Click &apos;Execute Optimizer&apos; to run OR-Tools VRP solver on this stop sequence.
               </div>
             )}
           </div>
